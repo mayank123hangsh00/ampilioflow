@@ -1,26 +1,105 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom (cobalt-slate) · posture: restrained · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V4 · weakest: P, dashboard tone leans functional; anchored with Ampliflow-inspired sequence funnel and sender capacity clarity */
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-paper: oklch(98.2% 0.004 252);
+  --color-paper-2: oklch(96.2% 0.006 252);
+  --color-paper-3: oklch(93.8% 0.009 252);
+  --color-surface: oklch(99.7% 0.002 252);
+
+  --color-ink: oklch(18.5% 0.018 252);
+  --color-ink-2: oklch(33.5% 0.016 252);
+  --color-muted: oklch(48.5% 0.014 252);
+
+  --color-rule: oklch(90.0% 0.008 252);
+  --color-rule-strong: oklch(81.0% 0.012 252);
+
+  --color-accent: oklch(50.5% 0.195 256);
+  --color-accent-hover: oklch(45.5% 0.195 256);
+  --color-accent-soft: oklch(95.0% 0.028 256);
+  --color-accent-ink: oklch(98.8% 0.004 256);
+  --color-focus: oklch(51.5% 0.21 256);
+
+  --color-success: oklch(49.0% 0.145 162);
+  --color-success-soft: oklch(94.8% 0.032 162);
+  --color-warning: oklch(56.0% 0.145 70);
+  --color-warning-soft: oklch(95.4% 0.036 78);
+  --color-error: oklch(53.0% 0.185 24);
+  --color-error-soft: oklch(95.4% 0.030 24);
+
+  --color-series-invites: oklch(50.5% 0.195 256);
+  --color-series-accepted: oklch(52.0% 0.145 162);
+  --color-series-replies: oklch(58.0% 0.155 42);
+
+  --font-ui: "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-code: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --shadow-card: 0 1px 2px oklch(20% 0.015 252 / 0.04);
+  --shadow-popover: 0 8px 24px -4px oklch(20% 0.02 252 / 0.10), 0 0 0 1px oklch(20% 0.015 252 / 0.05);
+
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-synthesis: none;
+  caret-color: var(--color-accent);
+  scrollbar-color: var(--color-rule-strong) transparent;
+}
+
+::selection {
+  background-color: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.input-focus-inset:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pulse-skeleton {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.skeleton-shimmer {
+  background-color: var(--color-paper-3);
+  animation: pulse-skeleton 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
